@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PuxaMídia — Web Media Manager for Firefox</title>
+  <meta name="description" content="Save public, non-DRM videos and audio directly from your browser with multi-format export, speed estimates, recent history, and private local processing." />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141922;
+      --border: #252c3a;
+      --text: #eef1f6;
+      --muted: #98a2b3;
+      --accent: #FF6B35;
+    }
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 56px; flex-wrap: wrap; }
+    .brand { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.92rem; }
+    nav a:hover { color: var(--text); }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 720px; margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+      font-size: 0.96rem; transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    section { margin-top: 56px; }
+    h2 { font-size: 1.45rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .plan-price { font-size: 1.5rem; font-weight: 700; margin: 8px 0 14px; }
+    ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
+    ul li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    ul li:last-child { border-bottom: none; }
+    .steps { counter-reset: step; display: grid; gap: 12px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; display: grid; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span>PuxaMídia</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#install">How to install</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Save public, non-DRM web media directly to your computer</h1>
+      <p class="lead">
+        A lightweight Firefox extension paired with a free local companion app. Pick video quality
+        and format or save audio-only tracks, preview speed estimates, and keep your preferences saved.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://seusite.com.br/companion" target="_blank" rel="noopener noreferrer">
+          Download companion app
+        </a>
+        <a class="btn btn-secondary" href="#pricing">
+          View Pro plans
+        </a>
+      </div>
+
+      <section id="features">
+        <h2>Key features</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Multi-format export</h3>
+            <p>Export video in MP4, MKV, WebM, MOV, or AVI — or save audio-only tracks in MP3, M4A, FLAC, OPUS, and WAV.</p>
+          </div>
+          <div class="card">
+            <h3>Saved preferences</h3>
+            <p>Your chosen format, quality, and extras persist automatically every time you reopen the popup.</p>
+          </div>
+          <div class="card">
+            <h3>Recent history</h3>
+            <p>Check your latest completed downloads right inside the popup and open the output folder in one click.</p>
+          </div>
+          <div class="card">
+            <h3>Private local processing</h3>
+            <p>Merging and conversion happen locally on your own computer via the free companion app, with zero ads.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Choose your plan</h2>
+        <div class="plans">
+          <div class="card">
+            <h3>Free</h3>
+            <div class="plan-price">$0</div>
+            <ul>
+              <li>Up to 720p &amp; audio-only</li>
+              <li>Formats: MP4, WEBM, MP3</li>
+              <li>Up to 10 downloads per PC</li>
+              <li>History &amp; saved preferences</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>50 Downloads Pack</h3>
+            <div class="plan-price">$4.90</div>
+            <ul>
+              <li>50 Pro credits · never expire</li>
+              <li>All qualities (up to 4K/8K) &amp; formats</li>
+              <li>Speed probe &amp; extras unlocked</li>
+              <li>Up to 2 computers</li>
+            </ul>
+            <a class="btn btn-secondary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
+          </div>
+          <div class="card" style="border-color: var(--accent);">
+            <h3>Annual Pro · Best Value</h3>
+            <div class="plan-price">$14.90/yr</div>
+            <ul>
+              <li>Unlimited Pro downloads</li>
+              <li>All qualities (up to 4K/8K) &amp; formats</li>
+              <li>Speed probe &amp; all extras</li>
+              <li>Up to 2 computers · cancel anytime</li>
+            </ul>
+            <a class="btn btn-primary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
+          </div>
+          <div class="card">
+            <h3>Lifetime</h3>
+            <div class="plan-price">$39</div>
+            <ul>
+              <li>One-time payment · unlimited</li>
+              <li>All qualities (up to 4K/8K) &amp; formats</li>
+              <li>Future main-line updates</li>
+              <li>Up to 2 computers</li>
+            </ul>
+            <a class="btn btn-secondary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/lifetime" target="_blank" rel="noopener noreferrer">Get Lifetime</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>How to install in 3 steps</h2>
+        <div class="steps">
+          <div class="step">
+            <div><strong>1. Install the Firefox extension:</strong> add PuxaMídia from the official Firefox Add-ons store (AMO).</div>
+          </div>
+          <div class="step">
+            <div><strong>2. Install the companion app:</strong> download the package above, extract the ZIP, and run the installer. It runs quietly in the background.</div>
+          </div>
+          <div class="step">
+            <div><strong>3. Activate Pro (optional):</strong> after purchasing a plan, paste the license key from your receipt email into the extension popup.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div><strong>Privacy &amp; responsible use:</strong> PuxaMídia only works with publicly accessible, non-DRM web media. No browsing history is collected; when a Pro license is activated, only your key and an anonymous device identifier are verified over HTTPS.</div>
+      <div>Use exclusively to save content you have permission or legal right to store.</div>
+    </footer>
+  </div>
+</body>
+</html>
