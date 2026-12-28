@@ -39,7 +39,7 @@
     .btn:hover { opacity: 0.9; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    section { margin-top: 56px; }
+    section { margin-top: 56px; scroll-margin-top: 24px; }
     h2 { font-size: 1.45rem; margin-bottom: 18px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .card {
@@ -48,8 +48,17 @@
     }
     .card h3 { font-size: 1rem; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 0.92rem; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; align-items: stretch; }
+    .plans .card { display: flex; flex-direction: column; }
+    .plans .card ul { margin-bottom: 18px; flex: 1; }
+    .plans .card .btn { width: 100%; margin-top: auto; }
+    .plan-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
     .plan-price { font-size: 1.5rem; font-weight: 700; margin: 8px 0 14px; }
+    .faq { display: grid; gap: 12px; }
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq details p { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
     ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
     ul li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
     ul li:last-child { border-bottom: none; }
@@ -64,6 +73,25 @@
       background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    .os-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .os-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .os-card.is-detected { border-color: var(--accent); }
+    .os-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .os-card h3 { font-size: 0.96rem; margin: 0; }
+    .os-badge {
+      display: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .os-card.is-detected .os-badge { display: inline; }
+    .os-card p { color: var(--muted); font-size: 0.88rem; }
+    .os-card code {
+      display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 6px;
+      background: rgba(255,255,255,0.06); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem;
+    }
     footer {
       margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.85rem; display: grid; gap: 8px;
@@ -77,7 +105,8 @@
       <nav>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
-        <a href="#install">How to install</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </header>
 
@@ -88,7 +117,7 @@
         and format or save audio-only tracks, preview speed estimates, and keep your preferences saved.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://seusite.com.br/companion" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://puxamidia.github.io/puxamidia-downloads/" target="_blank" rel="noopener noreferrer">
           Download companion app
         </a>
         <a class="btn btn-secondary" href="#pricing">
@@ -140,10 +169,11 @@
               <li>Speed probe &amp; extras unlocked</li>
               <li>Up to 2 computers</li>
             </ul>
-            <a class="btn btn-secondary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
+            <a class="btn btn-secondary" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
           </div>
           <div class="card" style="border-color: var(--accent);">
-            <h3>Annual Pro · Best Value</h3>
+            <span class="plan-tag">Best value</span>
+            <h3>Annual Pro</h3>
             <div class="plan-price">$14.90/yr</div>
             <ul>
               <li>Unlimited Pro downloads</li>
@@ -151,7 +181,7 @@
               <li>Speed probe &amp; all extras</li>
               <li>Up to 2 computers · cancel anytime</li>
             </ul>
-            <a class="btn btn-primary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
+            <a class="btn btn-primary" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
           </div>
           <div class="card">
             <h3>Lifetime</h3>
@@ -162,7 +192,7 @@
               <li>Future main-line updates</li>
               <li>Up to 2 computers</li>
             </ul>
-            <a class="btn btn-secondary" style="width:100%; margin-top:16px;" href="https://puxamidia.gumroad.com/l/lifetime" target="_blank" rel="noopener noreferrer">Get Lifetime</a>
+            <a class="btn btn-secondary" href="https://puxamidia.gumroad.com/l/lifetime" target="_blank" rel="noopener noreferrer">Get Lifetime</a>
           </div>
         </div>
       </section>
@@ -174,11 +204,55 @@
             <div><strong>1. Install the Firefox extension:</strong> add PuxaMídia from the official Firefox Add-ons store (AMO).</div>
           </div>
           <div class="step">
-            <div><strong>2. Install the companion app:</strong> download the package above, extract the ZIP, and run the installer. It runs quietly in the background.</div>
+            <div><strong>2. Install the companion app:</strong> download the ZIP from the button above, extract it, and run the single file for your system below.</div>
           </div>
           <div class="step">
             <div><strong>3. Activate Pro (optional):</strong> after purchasing a plan, paste the license key from your receipt email into the extension popup.</div>
           </div>
+        </div>
+        <div class="os-grid" aria-label="Which file to run by operating system">
+          <div class="os-card" data-os="windows">
+            <div class="os-card-head">
+              <h3>Windows</h3>
+              <span class="os-badge">Your OS</span>
+            </div>
+            <p>Double-click this file inside the extracted folder (requires Python 3):</p>
+            <code>Instalar_PuxaMidia.bat</code>
+          </div>
+          <div class="os-card" data-os="mac">
+            <div class="os-card-head">
+              <h3>macOS</h3>
+              <span class="os-badge">Your OS</span>
+            </div>
+            <p>Double-click this file (if blocked, right-click → Open):</p>
+            <code>Instalar_PuxaMidia.command</code>
+          </div>
+          <div class="os-card" data-os="linux">
+            <div class="os-card-head">
+              <h3>Linux</h3>
+              <span class="os-badge">Your OS</span>
+            </div>
+            <p>Open a terminal inside the extracted folder and run:</p>
+            <code>bash install_unix.sh</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Quick questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>How do I get my Pro license key?</summary>
+            <p>Immediately after checkout on Gumroad, your unique license key appears on the receipt page and is emailed to you. Paste it inside the PuxaMídia popup or options page to unlock Pro.</p>
+          </details>
+          <details>
+            <summary>Do the 50 Downloads Pack credits expire?</summary>
+            <p>No. Credits are only counted when a Pro download completes, and unused credits stay on your license key with no expiration date.</p>
+          </details>
+          <details>
+            <summary>Can I use one key on more than one computer?</summary>
+            <p>Yes. Every Pro plan (Pack 50, Annual, and Lifetime) works on up to 2 computers simultaneously.</p>
+          </details>
         </div>
       </section>
     </main>
@@ -188,5 +262,17 @@
       <div>Use exclusively to save content you have permission or legal right to store.</div>
     </footer>
   </div>
+  <script>
+    (function () {
+      var ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
+      var os = ua.indexOf('win') !== -1 ? 'windows' : ua.indexOf('mac') !== -1 ? 'mac' : ua.indexOf('linux') !== -1 ? 'linux' : '';
+      if (!os) return;
+      var card = document.querySelector('.os-card[data-os="' + os + '"]');
+      if (card) card.classList.add('is-detected');
+      var labels = { windows: 'Download companion (Windows)', mac: 'Download companion (macOS)', linux: 'Download companion (Linux)' };
+      var btn = document.querySelector('.cta-row .btn-primary');
+      if (btn && labels[os]) btn.textContent = labels[os];
+    })();
+  </script>
 </body>
 </html>
