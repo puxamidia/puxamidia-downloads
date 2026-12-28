@@ -216,7 +216,7 @@
               <h3>Windows</h3>
               <span class="os-badge">Your OS</span>
             </div>
-            <p>Double-click this file inside the extracted folder (requires Python 3):</p>
+            <p>Right-click this file and choose <strong>Run as administrator</strong> (auto-installs Python 3, yt-dlp &amp; FFmpeg):</p>
             <code>Install_PuxaMidia.bat</code>
           </div>
           <div class="os-card" data-os="mac">
@@ -248,6 +248,10 @@
           <details>
             <summary>Do the 50 Downloads Pack credits expire?</summary>
             <p>No. Credits are only counted when a Pro download completes, and unused credits stay on your license key with no expiration date.</p>
+          </details>
+          <details>
+            <summary>Why does Windows warn or ask to run the installer as Administrator?</summary>
+            <p>PuxaMídia is an independent project. Commercial code-signing certificates cost hundreds of dollars per year, so our installer scripts are not digitally signed yet — Windows 11 and some antivirus tools flag unsigned scripts simply because they lack a paid certificate. Every script inside the ZIP (.bat, .py, .sh) is plain text that you can open and inspect in Notepad before running. Running <code>Install_PuxaMidia.bat</code> as Administrator lets setup complete smoothly (using official portable FFmpeg and Python 3), and we plan to fund official digital signing as the project grows.</p>
           </details>
           <details>
             <summary>Can I use one key on more than one computer?</summary>
