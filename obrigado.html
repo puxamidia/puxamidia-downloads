@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sua licença — PuxaMídia</title>
+  <style>
+    :root { --bg:#0c0f14; --surface:#141922; --border:#252c3a; --text:#eef1f6; --muted:#98a2b3; --accent:#FF6B35; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; line-height:1.55; }
+    .card { width:100%; max-width:520px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; display:grid; gap:16px; }
+    h1 { font-size:1.45rem; }
+    p { color:var(--muted); font-size:0.95rem; }
+    .key-box { background:#0c0f14; border:1px solid var(--border); border-radius:10px; padding:14px 16px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.15rem; font-weight:700; letter-spacing:0.06em; text-align:center; user-select:all; word-break:break-all; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { flex:1; min-width:140px; padding:12px 18px; border-radius:10px; border:0; font-weight:600; font-size:0.95rem; cursor:pointer; text-decoration:none; text-align:center; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-secondary { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .meta { font-size:0.86rem; color:var(--muted); }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Confirmando seu pagamento...</h1>
+    <p id="subtitle">Estamos consultando o Mercado Pago. Isso costuma levar poucos segundos (principalmente no Pix).</p>
+    <div id="key-area" hidden>
+      <div class="key-box" id="license-key"></div>
+      <p class="meta" id="license-meta" style="margin-top:10px;"></p>
+      <div class="row" style="margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="copy-btn">Copiar chave</button>
+        <a class="btn btn-secondary" href="./#install">Como ativar</a>
+      </div>
+    </div>
+    <p class="meta" id="hint">Mantenha esta página aberta até sua chave aparecer. Guarde-a em local seguro (ela vale em até 2 computadores).</p>
+    <a class="btn btn-secondary" href="./#pricing" id="back-btn">Voltar para a página inicial</a>
+  </main>
+  <script>
+    (function () {
+      var API_BASE = 'https://puxamidia.up.railway.app';
+      var params = new URLSearchParams(window.location.search);
+      var extRef = (params.get('ref') || params.get('external_reference') || '').trim();
+      var paymentId = (params.get('payment_id') || params.get('collection_id') || '').trim();
+      var titleEl = document.getElementById('title');
+      var subEl = document.getElementById('subtitle');
+      var keyArea = document.getElementById('key-area');
+      var keyEl = document.getElementById('license-key');
+      var metaEl = document.getElementById('license-meta');
+      var copyBtn = document.getElementById('copy-btn');
+      var hintEl = document.getElementById('hint');
+      var attempts = 0;
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var val = keyEl ? keyEl.textContent : '';
+          if (!val) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              copyBtn.textContent = 'Chave copiada!';
+              setTimeout(function () { copyBtn.textContent = 'Copiar chave'; }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      if (!extRef) {
+        titleEl.textContent = 'Pedido não identificado';
+        subEl.textContent = 'Não encontramos o código do pedido nesta URL. Volte para a página inicial ou salve o link recebido após o pagamento.';
+        return;
+      }
+
+      function checkOrder() {
+        attempts += 1;
+        fetch(API_BASE + '/v1/mp/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ externalReference: extRef, paymentId: paymentId })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.status === 'approved' && data.licenseKey) {
+              titleEl.textContent = 'Pagamento aprovado!';
+              subEl.textContent = 'Copie sua chave abaixo e cole nas Opções ou no popup da extensão PuxaMídia.';
+              keyEl.textContent = String(data.licenseKey);
+              if (data.tier === 'pack50') {
+                metaEl.textContent = 'Plano Pack 50 · ' + String(data.creditsTotal || 50) + ' downloads Pro sem vencimento · até 2 computadores.';
+              } else if (data.expiresAt) {
+                metaEl.textContent = 'Plano Anual · válido até ' + new Date(data.expiresAt).toLocaleDateString('pt-BR') + ' · até 2 computadores.';
+              } else {
+                metaEl.textContent = 'Licença Pro ativa · até 2 computadores.';
+              }
+              keyArea.hidden = false;
+              hintEl.textContent = 'Salve este link ou anote sua chave agora. Ela continua acessível neste endereço.';
+              return;
+            }
+            if (data && data.status === 'revoked') {
+              titleEl.textContent = 'Pagamento cancelado';
+              subEl.textContent = String(data.error || 'Este pagamento foi cancelado ou reembolsado.');
+              return;
+            }
+            if (attempts < 25) {
+              setTimeout(checkOrder, 3000);
+            } else {
+              titleEl.textContent = 'Ainda aguardando confirmação';
+              subEl.textContent = 'Se você acabou de pagar no Pix, aguarde mais um instante e recarregue esta página.';
+            }
+          })
+          .catch(function () {
+            if (attempts < 15) {
+              setTimeout(checkOrder, 3500);
+            } else {
+              titleEl.textContent = 'Erro ao consultar pedido';
+              subEl.textContent = 'Não foi possível conectar ao servidor agora. Recarregue a página em alguns segundos.';
+            }
+          });
+      }
+
+      checkOrder();
+    })();
+  </script>
+</body>
+</html>

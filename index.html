@@ -54,6 +54,15 @@
     .plans .card .btn { width: 100%; margin-top: auto; }
     .plan-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
     .plan-price { font-size: 1.5rem; font-weight: 700; margin: 8px 0 14px; }
+    .pricing-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .pricing-head h2 { margin-bottom: 0; }
+    .region-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .region-btn {
+      background: transparent; color: var(--muted); border: 0; border-radius: 999px;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .region-btn.is-active { background: var(--accent); color: #fff; }
+    .pricing-note { color: var(--muted); font-size: 0.86rem; margin-top: 12px; }
     .faq { display: grid; gap: 12px; }
     .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
     .faq summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; }
@@ -148,11 +157,17 @@
       </section>
 
       <section id="pricing">
-        <h2>Choose your plan</h2>
+        <div class="pricing-head">
+          <h2>Choose your plan</h2>
+          <div class="region-switch" role="group" aria-label="Currency and checkout region">
+            <button type="button" class="region-btn is-active" data-region="global">Global (US$)</button>
+            <button type="button" class="region-btn" data-region="br">Brasil (R$)</button>
+          </div>
+        </div>
         <div class="plans">
           <div class="card">
-            <h3>Free</h3>
-            <div class="plan-price">$0</div>
+            <h3 data-i18n-plan="freeTitle">Free</h3>
+            <div class="plan-price" id="price-free">$0</div>
             <ul>
               <li>Up to 720p &amp; audio-only</li>
               <li>Formats: MP4, WEBM, MP3</li>
@@ -161,40 +176,30 @@
             </ul>
           </div>
           <div class="card">
-            <h3>50 Downloads Pack</h3>
-            <div class="plan-price">$4.90</div>
+            <h3 data-i18n-plan="packTitle">50 Downloads Pack</h3>
+            <div class="plan-price" id="price-pack">$4.90</div>
             <ul>
               <li>50 Pro credits · never expire</li>
               <li>All qualities (up to 4K/8K) &amp; formats</li>
               <li>Speed probe &amp; extras unlocked</li>
               <li>Up to 2 computers</li>
             </ul>
-            <a class="btn btn-secondary" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
+            <a class="btn btn-secondary" id="buy-pack" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
           </div>
           <div class="card" style="border-color: var(--accent);">
-            <span class="plan-tag">Best value</span>
-            <h3>Annual Pro</h3>
-            <div class="plan-price">$14.90/yr</div>
+            <span class="plan-tag" id="tag-annual">Best value</span>
+            <h3 data-i18n-plan="annualTitle">Annual Pro</h3>
+            <div class="plan-price" id="price-annual">$14.90/yr</div>
             <ul>
               <li>Unlimited Pro downloads</li>
               <li>All qualities (up to 4K/8K) &amp; formats</li>
               <li>Speed probe &amp; all extras</li>
               <li>Up to 2 computers · cancel anytime</li>
             </ul>
-            <a class="btn btn-primary" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
-          </div>
-          <div class="card">
-            <h3>Lifetime</h3>
-            <div class="plan-price">$39</div>
-            <ul>
-              <li>One-time payment · unlimited</li>
-              <li>All qualities (up to 4K/8K) &amp; formats</li>
-              <li>Future main-line updates</li>
-              <li>Up to 2 computers</li>
-            </ul>
-            <a class="btn btn-secondary" href="https://puxamidia.gumroad.com/l/lifetime" target="_blank" rel="noopener noreferrer">Get Lifetime</a>
+            <a class="btn btn-primary" id="buy-annual" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
           </div>
         </div>
+        <p class="pricing-note" id="pricing-note">Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.</p>
       </section>
 
       <section id="install">
@@ -255,7 +260,7 @@
           </details>
           <details>
             <summary>Can I use one key on more than one computer?</summary>
-            <p>Yes. Every Pro plan (Pack 50, Annual, and Lifetime) works on up to 2 computers simultaneously.</p>
+            <p>Yes. Every Pro plan (Pack 50 and Annual) works on up to 2 computers simultaneously.</p>
           </details>
         </div>
       </section>
@@ -270,12 +275,141 @@
     (function () {
       var ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
       var os = ua.indexOf('win') !== -1 ? 'windows' : ua.indexOf('mac') !== -1 ? 'mac' : ua.indexOf('linux') !== -1 ? 'linux' : '';
-      if (!os) return;
-      var card = document.querySelector('.os-card[data-os="' + os + '"]');
-      if (card) card.classList.add('is-detected');
-      var labels = { windows: 'Download companion (Windows)', mac: 'Download companion (macOS)', linux: 'Download companion (Linux)' };
-      var btn = document.querySelector('.cta-row .btn-primary');
-      if (btn && labels[os]) btn.textContent = labels[os];
+      if (os) {
+        var card = document.querySelector('.os-card[data-os="' + os + '"]');
+        if (card) card.classList.add('is-detected');
+        var labels = { windows: 'Download companion (Windows)', mac: 'Download companion (macOS)', linux: 'Download companion (Linux)' };
+        var btn = document.querySelector('.cta-row .btn-primary');
+        if (btn && labels[os]) btn.textContent = labels[os];
+      }
+
+      var API_BASE = 'https://puxamidia.up.railway.app';
+      var currentRegion = 'global';
+
+      // Edite aqui os precos e URLs de checkout (Global = Gumroad US$ | Brasil = Mercado Pago R$)
+      var CHECKOUT_CONFIG = {
+        global: {
+          mode: 'gumroad',
+          freePrice: '$0',
+          packPrice: '$4.90',
+          packUrl: 'https://puxamidia.gumroad.com/l/pack',
+          packCta: 'Buy 50 Pack',
+          annualPrice: '$14.90/yr',
+          annualUrl: 'https://puxamidia.gumroad.com/l/annual',
+          annualCta: 'Get Annual Pro',
+          tag: 'Best value',
+          note: 'Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.'
+        },
+        br: {
+          mode: 'mercadopago',
+          freePrice: 'R$ 0',
+          packPrice: 'R$ 19,90',
+          packUrl: '#pricing',
+          packCta: 'Comprar Pack 50 (Pix/Cartão)',
+          annualPrice: 'R$ 49,90/ano',
+          annualUrl: '#pricing',
+          annualCta: 'Comprar Anual 12 meses',
+          tag: 'Melhor custo-benefício',
+          note: 'Pagamento em reais via Mercado Pago (Pix com aprovação na hora ou cartão nacional). No Anual é pagamento único por 12 meses, sem renovação automática.'
+        }
+      };
+
+      var BR_TZS = {
+        'America/Sao_Paulo': 1, 'America/Fortaleza': 1, 'America/Recife': 1,
+        'America/Bahia': 1, 'America/Maceio': 1, 'America/Belem': 1,
+        'America/Araguaina': 1, 'America/Manaus': 1, 'America/Cuiaba': 1,
+        'America/Campo_Grande': 1, 'America/Porto_Velho': 1, 'America/Boa_Vista': 1,
+        'America/Rio_Branco': 1, 'America/Santarem': 1, 'America/Noronha': 1
+      };
+
+      function detectRegion() {
+        var langs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < langs.length; i++) {
+          if (String(langs[i] || '').toLowerCase() === 'pt-br') return 'br';
+        }
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (BR_TZS[tz]) return 'br';
+        } catch (e) {}
+        return 'global';
+      }
+
+      function applyRegion(region) {
+        currentRegion = region === 'br' ? 'br' : 'global';
+        var cfg = CHECKOUT_CONFIG[currentRegion];
+        var elFree = document.getElementById('price-free');
+        var elPack = document.getElementById('price-pack');
+        var elAnnual = document.getElementById('price-annual');
+        var btnPack = document.getElementById('buy-pack');
+        var btnAnnual = document.getElementById('buy-annual');
+        var tagAnnual = document.getElementById('tag-annual');
+        var note = document.getElementById('pricing-note');
+        if (elFree) elFree.textContent = cfg.freePrice;
+        if (elPack) elPack.textContent = cfg.packPrice;
+        if (elAnnual) elAnnual.textContent = cfg.annualPrice;
+        if (btnPack) { btnPack.href = cfg.packUrl; btnPack.textContent = cfg.packCta; }
+        if (btnAnnual) { btnAnnual.href = cfg.annualUrl; btnAnnual.textContent = cfg.annualCta; }
+        if (tagAnnual) tagAnnual.textContent = cfg.tag;
+        if (note) note.textContent = cfg.note;
+        var btns = document.querySelectorAll('.region-btn');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle('is-active', btns[j].getAttribute('data-region') === currentRegion);
+        }
+      }
+
+      function startMercadoPagoCheckout(plan, btn) {
+        var note = document.getElementById('pricing-note');
+        var origText = btn.textContent;
+        btn.style.pointerEvents = 'none';
+        btn.style.opacity = '0.7';
+        btn.textContent = 'Abrindo pagamento...';
+        if (note) note.textContent = 'Gerando checkout seguro no Mercado Pago...';
+        fetch(API_BASE + '/v1/mp/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: plan })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data || !res.data.checkoutUrl || res.data.checkoutUrl.toLowerCase().indexOf('https://') !== 0) {
+              throw new Error((res.data && res.data.error) || 'Não foi possível abrir o pagamento agora.');
+            }
+            window.location.href = res.data.checkoutUrl;
+          })
+          .catch(function (err) {
+            btn.style.pointerEvents = '';
+            btn.style.opacity = '';
+            btn.textContent = origText;
+            if (note) note.textContent = err && err.message ? err.message : 'Erro ao conectar com o servidor de pagamento. Tente novamente.';
+          });
+      }
+
+      var buyPackBtn = document.getElementById('buy-pack');
+      var buyAnnualBtn = document.getElementById('buy-annual');
+      if (buyPackBtn) {
+        buyPackBtn.addEventListener('click', function (ev) {
+          if (currentRegion === 'br' && CHECKOUT_CONFIG.br.mode === 'mercadopago') {
+            ev.preventDefault();
+            startMercadoPagoCheckout('pack50', buyPackBtn);
+          }
+        });
+      }
+      if (buyAnnualBtn) {
+        buyAnnualBtn.addEventListener('click', function (ev) {
+          if (currentRegion === 'br' && CHECKOUT_CONFIG.br.mode === 'mercadopago') {
+            ev.preventDefault();
+            startMercadoPagoCheckout('annual', buyAnnualBtn);
+          }
+        });
+      }
+
+      var switchBtns = document.querySelectorAll('.region-btn');
+      for (var k = 0; k < switchBtns.length; k++) {
+        switchBtns[k].addEventListener('click', function () {
+          applyRegion(this.getAttribute('data-region'));
+        });
+      }
+      applyRegion(detectRegion());
     })();
   </script>
 </body>
