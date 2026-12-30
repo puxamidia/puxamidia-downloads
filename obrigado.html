@@ -90,7 +90,9 @@
                 metaEl.textContent = 'Licença Pro ativa · até 2 computadores.';
               }
               keyArea.hidden = false;
-              hintEl.textContent = 'Salve este link ou anote sua chave agora. Ela continua acessível neste endereço.';
+              hintEl.textContent = data.emailSent
+                ? 'Também enviamos uma cópia da chave para o seu e-mail. Salve este link por segurança.'
+                : 'Salve este link ou anote sua chave agora. Ela continua acessível neste endereço.';
               return;
             }
             if (data && data.status === 'revoked') {

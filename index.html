@@ -63,6 +63,7 @@
     }
     .region-btn.is-active { background: var(--accent); color: #fff; }
     .pricing-note { color: var(--muted); font-size: 0.86rem; margin-top: 12px; }
+    [hidden] { display: none !important; }
     .faq { display: grid; gap: 12px; }
     .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
     .faq summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; }
@@ -198,6 +199,10 @@
             </ul>
             <a class="btn btn-primary" id="buy-annual" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
           </div>
+        </div>
+        <div id="br-email-wrap" hidden style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <label for="br-email" style="font-size:0.88rem;color:var(--muted);">E-mail para receber sua chave (opcional):</label>
+          <input id="br-email" type="email" autocomplete="email" placeholder="seu@email.com" style="flex:1;min-width:220px;max-width:340px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.9rem;" />
         </div>
         <p class="pricing-note" id="pricing-note">Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.</p>
       </section>
@@ -351,6 +356,8 @@
         if (btnAnnual) { btnAnnual.href = cfg.annualUrl; btnAnnual.textContent = cfg.annualCta; }
         if (tagAnnual) tagAnnual.textContent = cfg.tag;
         if (note) note.textContent = cfg.note;
+        var brEmailWrap = document.getElementById('br-email-wrap');
+        if (brEmailWrap) brEmailWrap.hidden = currentRegion !== 'br';
         var btns = document.querySelectorAll('.region-btn');
         for (var j = 0; j < btns.length; j++) {
           btns[j].classList.toggle('is-active', btns[j].getAttribute('data-region') === currentRegion);
@@ -359,6 +366,13 @@
 
       function startMercadoPagoCheckout(plan, btn) {
         var note = document.getElementById('pricing-note');
+        var emailInput = document.getElementById('br-email');
+        var email = emailInput ? String(emailInput.value || '').trim() : '';
+        if (email && (email.indexOf('@') === -1 || email.indexOf('.') === -1)) {
+          if (note) note.textContent = 'Digite um e-mail válido ou deixe o campo em branco para continuar.';
+          if (emailInput && emailInput.focus) emailInput.focus();
+          return;
+        }
         var origText = btn.textContent;
         btn.style.pointerEvents = 'none';
         btn.style.opacity = '0.7';
@@ -367,7 +381,7 @@
         fetch(API_BASE + '/v1/mp/checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: plan })
+          body: JSON.stringify({ plan: plan, email: email })
         })
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
           .then(function (res) {
