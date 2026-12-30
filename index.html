@@ -201,7 +201,7 @@
           </div>
         </div>
         <div id="br-email-wrap" hidden style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <label for="br-email" style="font-size:0.88rem;color:var(--muted);">E-mail para receber sua chave (opcional):</label>
+          <label for="br-email" style="font-size:0.88rem;color:var(--text);font-weight:600;">E-mail para receber sua chave:</label>
           <input id="br-email" type="email" autocomplete="email" placeholder="seu@email.com" style="flex:1;min-width:220px;max-width:340px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.9rem;" />
         </div>
         <p class="pricing-note" id="pricing-note">Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.</p>
@@ -368,8 +368,8 @@
         var note = document.getElementById('pricing-note');
         var emailInput = document.getElementById('br-email');
         var email = emailInput ? String(emailInput.value || '').trim() : '';
-        if (email && (email.indexOf('@') === -1 || email.indexOf('.') === -1)) {
-          if (note) note.textContent = 'Digite um e-mail válido ou deixe o campo em branco para continuar.';
+        if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+          if (note) note.textContent = 'Informe um e-mail válido acima para receber sua chave Pro após o pagamento.';
           if (emailInput && emailInput.focus) emailInput.focus();
           return;
         }
