@@ -102,6 +102,13 @@
       background: rgba(255,255,255,0.06); color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem;
     }
+    .guarantee-note {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.28);
+      color: var(--text); font-size: 0.88rem; line-height: 1.5;
+    }
+    .guarantee-note strong { color: #86efac; }
+    [hidden] { display: none !important; }
     footer {
       margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.85rem; display: grid; gap: 8px;
@@ -201,6 +208,9 @@
           </div>
         </div>
         <p class="pricing-note" id="pricing-note">Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.</p>
+        <div class="guarantee-note" id="br-guarantee" hidden>
+          <strong>Garantia de 7 dias (CDC):</strong> Se você não ficar satisfeito ou tiver qualquer dificuldade, tem até 7 dias após a compra para pedir reembolso integral. Antes de solicitar estorno ou contestação no banco/cartão, basta responder ao e-mail de confirmação com sua chave — resolvemos direto com você, rápido e sem burocracia.
+        </div>
       </section>
 
       <section id="install">
@@ -262,6 +272,10 @@
           <details>
             <summary data-i18n="faq4Q">Can I use one key on more than one computer?</summary>
             <p data-i18n="faq4A">Yes. Every Pro plan (Pack 50 and Annual) works on up to 2 computers simultaneously.</p>
+          </details>
+          <details id="faq-refund-br" hidden>
+            <summary>Como funciona a garantia de 7 dias e o reembolso?</summary>
+            <p>De acordo com o Código de Defesa do Consumidor, você tem até 7 dias após a compra para desistir e receber reembolso integral. Se acontecer qualquer problema técnico ou você quiser cancelar, responda diretamente ao e-mail da sua chave antes de abrir contestação ou pedido de estorno no cartão/banco — assim resolvemos tudo rapidamente e sem dor de cabeça.</p>
           </details>
         </div>
       </section>
@@ -447,7 +461,7 @@
           annualUrl: './checkout.html?plan=annual',
           annualCta: 'Comprar Anual 12 meses',
           tag: 'Melhor custo-benefício',
-          note: 'Pagamento em reais direto aqui no site (Pix na hora ou cartão nacional), sem sair da página. No Anual é pagamento único por 12 meses, sem renovação automática.'
+          note: 'Pagamento em reais direto aqui no site (Pix na hora ou cartão nacional), sem sair da página. No Anual é pagamento único por 12 meses, sem renovação automática, com garantia de 7 dias.'
         }
       };
 
@@ -506,6 +520,10 @@
         if (btnAnnual) { btnAnnual.href = cfg.annualUrl; btnAnnual.textContent = cfg.annualCta; }
         if (tagAnnual) tagAnnual.textContent = cfg.tag;
         if (note) note.textContent = cfg.note;
+        var brGuarantee = document.getElementById('br-guarantee');
+        var faqRefundBr = document.getElementById('faq-refund-br');
+        if (brGuarantee) brGuarantee.hidden = currentRegion !== 'br';
+        if (faqRefundBr) faqRefundBr.hidden = currentRegion !== 'br';
         var btns = document.querySelectorAll('.region-btn');
         for (var j = 0; j < btns.length; j++) {
           btns[j].classList.toggle('is-active', btns[j].getAttribute('data-region') === currentRegion);
