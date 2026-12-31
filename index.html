@@ -113,53 +113,53 @@
     <header>
       <div class="brand"><span class="dot"></span>PuxaMídia</div>
       <nav>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#install">Install</a>
-        <a href="#faq">FAQ</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
       </nav>
     </header>
 
     <main>
-      <h1>Save public, non-DRM web media directly to your computer</h1>
-      <p class="lead">
+      <h1 data-i18n="heroTitle">Save public, non-DRM web media directly to your computer</h1>
+      <p class="lead" data-i18n="heroLead">
         A lightweight Firefox extension paired with a free local companion app. Pick video quality
         and format or save audio-only tracks, preview speed estimates, and keep your preferences saved.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/puxamidia/puxamidia-downloads/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" id="hero-cta-download" href="https://github.com/puxamidia/puxamidia-downloads/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaDownload">
           Download companion app
         </a>
-        <a class="btn btn-secondary" href="#pricing">
+        <a class="btn btn-secondary" href="#pricing" data-i18n="heroCtaPlans">
           View Pro plans
         </a>
       </div>
 
       <section id="features">
-        <h2>Key features</h2>
+        <h2 data-i18n="featuresTitle">Key features</h2>
         <div class="grid">
           <div class="card">
-            <h3>Multi-format export</h3>
-            <p>Export video in MP4, MKV, WebM, MOV, or AVI — or save audio-only tracks in MP3, M4A, FLAC, OPUS, and WAV.</p>
+            <h3 data-i18n="feat1Title">Multi-format export</h3>
+            <p data-i18n="feat1Desc">Export video in MP4, MKV, WebM, MOV, or AVI — or save audio-only tracks in MP3, M4A, FLAC, OPUS, and WAV.</p>
           </div>
           <div class="card">
-            <h3>Saved preferences</h3>
-            <p>Your chosen format, quality, and extras persist automatically every time you reopen the popup.</p>
+            <h3 data-i18n="feat2Title">Saved preferences</h3>
+            <p data-i18n="feat2Desc">Your chosen format, quality, and extras persist automatically every time you reopen the popup.</p>
           </div>
           <div class="card">
-            <h3>Recent history</h3>
-            <p>Check your latest completed downloads right inside the popup and open the output folder in one click.</p>
+            <h3 data-i18n="feat3Title">Recent history</h3>
+            <p data-i18n="feat3Desc">Check your latest completed downloads right inside the popup and open the output folder in one click.</p>
           </div>
           <div class="card">
-            <h3>Private local processing</h3>
-            <p>Merging and conversion happen locally on your own computer via the free companion app, with zero ads.</p>
+            <h3 data-i18n="feat4Title">Private local processing</h3>
+            <p data-i18n="feat4Desc">Merging and conversion happen locally on your own computer via the free companion app, with zero ads.</p>
           </div>
         </div>
       </section>
 
       <section id="pricing">
         <div class="pricing-head">
-          <h2>Choose your plan</h2>
+          <h2 data-i18n="pricingTitle">Choose your plan</h2>
           <div class="region-switch" role="group" aria-label="Currency and checkout region">
             <button type="button" class="region-btn is-active" data-region="global">Global (US$)</button>
             <button type="button" class="region-btn" data-region="br">Brasil (R$)</button>
@@ -167,35 +167,35 @@
         </div>
         <div class="plans">
           <div class="card">
-            <h3 data-i18n-plan="freeTitle">Free</h3>
+            <h3 data-i18n="freeTitle">Free</h3>
             <div class="plan-price" id="price-free">$0</div>
             <ul>
-              <li>Up to 720p &amp; audio-only</li>
-              <li>Formats: MP4, WEBM, MP3</li>
-              <li>Up to 10 downloads per PC</li>
-              <li>History &amp; saved preferences</li>
+              <li data-i18n="freeLi1">Up to 720p &amp; audio-only</li>
+              <li data-i18n="freeLi2">Formats: MP4, WEBM, MP3</li>
+              <li data-i18n="freeLi3">Up to 10 downloads per PC</li>
+              <li data-i18n="freeLi4">History &amp; saved preferences</li>
             </ul>
           </div>
           <div class="card">
-            <h3 data-i18n-plan="packTitle">50 Downloads Pack</h3>
+            <h3 data-i18n="packTitle">50 Downloads Pack</h3>
             <div class="plan-price" id="price-pack">$4.90</div>
             <ul>
-              <li>50 Pro credits · never expire</li>
-              <li>All qualities (up to 4K/8K) &amp; formats</li>
-              <li>Speed probe &amp; extras unlocked</li>
-              <li>Up to 2 computers</li>
+              <li data-i18n="packLi1">50 Pro credits · never expire</li>
+              <li data-i18n="packLi2">All qualities (up to 4K/8K) &amp; formats</li>
+              <li data-i18n="packLi3">Speed probe &amp; extras unlocked</li>
+              <li data-i18n="packLi4">Up to 2 computers</li>
             </ul>
             <a class="btn btn-secondary" id="buy-pack" href="https://puxamidia.gumroad.com/l/pack" target="_blank" rel="noopener noreferrer">Buy 50 Pack</a>
           </div>
           <div class="card" style="border-color: var(--accent);">
             <span class="plan-tag" id="tag-annual">Best value</span>
-            <h3 data-i18n-plan="annualTitle">Annual Pro</h3>
+            <h3 data-i18n="annualTitle">Annual Pro</h3>
             <div class="plan-price" id="price-annual">$14.90/yr</div>
             <ul>
-              <li>Unlimited Pro downloads</li>
-              <li>All qualities (up to 4K/8K) &amp; formats</li>
-              <li>Speed probe &amp; all extras</li>
-              <li>Up to 2 computers · cancel anytime</li>
+              <li data-i18n="annualLi1">Unlimited Pro downloads</li>
+              <li data-i18n="annualLi2">All qualities (up to 4K/8K) &amp; formats</li>
+              <li data-i18n="annualLi3">Speed probe &amp; all extras</li>
+              <li data-i18n="annualLi4">Up to 2 computers · cancel anytime</li>
             </ul>
             <a class="btn btn-primary" id="buy-annual" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
           </div>
@@ -204,88 +204,224 @@
       </section>
 
       <section id="install">
-        <h2>How to install in 3 steps</h2>
+        <h2 data-i18n="installTitle">How to install in 3 steps</h2>
         <div class="steps">
           <div class="step">
-            <div><strong>1. Install the Firefox extension:</strong> add PuxaMídia from the official Firefox Add-ons store (AMO).</div>
+            <div><strong data-i18n="step1Lead">1. Install the Firefox extension:</strong> <span data-i18n="step1Body">add PuxaMídia from the official Firefox Add-ons store (AMO).</span></div>
           </div>
           <div class="step">
-            <div><strong>2. Install the companion app:</strong> download the ZIP from the button above, extract it, and run the single file for your system below.</div>
+            <div><strong data-i18n="step2Lead">2. Install the companion app:</strong> <span data-i18n="step2Body">download the ZIP from the button above, extract it, and run the single file for your system below.</span></div>
           </div>
           <div class="step">
-            <div><strong>3. Activate Pro (optional):</strong> after purchasing a plan, paste the license key from your receipt email into the extension popup.</div>
+            <div><strong data-i18n="step3Lead">3. Activate Pro (optional):</strong> <span data-i18n="step3Body">after purchasing a plan, paste the license key from your receipt email into the extension popup.</span></div>
           </div>
         </div>
         <div class="os-grid" aria-label="Which file to run by operating system">
           <div class="os-card" data-os="windows">
             <div class="os-card-head">
               <h3>Windows</h3>
-              <span class="os-badge">Your OS</span>
+              <span class="os-badge" data-i18n="osBadge">Your OS</span>
             </div>
-            <p>Right-click this file and choose <strong>Run as administrator</strong> (auto-installs Python 3, yt-dlp &amp; FFmpeg):</p>
+            <p><span data-i18n="winPre">Right-click this file and choose</span> <strong data-i18n="winBold">Run as administrator</strong> <span data-i18n="winPost">(auto-installs Python 3, yt-dlp &amp; FFmpeg):</span></p>
             <code>Install_PuxaMidia.bat</code>
           </div>
           <div class="os-card" data-os="mac">
             <div class="os-card-head">
               <h3>macOS</h3>
-              <span class="os-badge">Your OS</span>
+              <span class="os-badge" data-i18n="osBadge">Your OS</span>
             </div>
-            <p>Double-click this file (if blocked, right-click → Open):</p>
+            <p data-i18n="macText">Double-click this file (if blocked, right-click → Open):</p>
             <code>Install_PuxaMidia.command</code>
           </div>
           <div class="os-card" data-os="linux">
             <div class="os-card-head">
               <h3>Linux</h3>
-              <span class="os-badge">Your OS</span>
+              <span class="os-badge" data-i18n="osBadge">Your OS</span>
             </div>
-            <p>Open a terminal inside the extracted folder and run:</p>
+            <p data-i18n="linuxText">Open a terminal inside the extracted folder and run:</p>
             <code>bash install_unix.sh</code>
           </div>
         </div>
       </section>
 
       <section id="faq">
-        <h2>Quick questions</h2>
+        <h2 data-i18n="faqTitle">Quick questions</h2>
         <div class="faq">
           <details open>
-            <summary>How do I get my Pro license key?</summary>
-            <p>Immediately after checkout on Gumroad, your unique license key appears on the receipt page and is emailed to you. Paste it inside the PuxaMídia popup or options page to unlock Pro.</p>
+            <summary data-i18n="faq1Q">How do I get my Pro license key?</summary>
+            <p data-i18n="faq1A">Immediately after checkout on Gumroad, your unique license key appears on the receipt page and is emailed to you. Paste it inside the PuxaMídia popup or options page to unlock Pro.</p>
           </details>
           <details>
-            <summary>Do the 50 Downloads Pack credits expire?</summary>
-            <p>No. Credits are only counted when a Pro download completes, and unused credits stay on your license key with no expiration date.</p>
+            <summary data-i18n="faq2Q">Do the 50 Downloads Pack credits expire?</summary>
+            <p data-i18n="faq2A">No. Credits are only counted when a Pro download completes, and unused credits stay on your license key with no expiration date.</p>
           </details>
           <details>
-            <summary>Why does Windows warn or ask to run the installer as Administrator?</summary>
-            <p>PuxaMídia is an independent project. Commercial code-signing certificates cost hundreds of dollars per year, so our installer scripts are not digitally signed yet — Windows 11 and some antivirus tools flag unsigned scripts simply because they lack a paid certificate. Every script inside the ZIP (.bat, .py, .sh) is plain text that you can open and inspect in Notepad before running. Running <code>Install_PuxaMidia.bat</code> as Administrator lets setup complete smoothly (using official portable FFmpeg and Python 3), and we plan to fund official digital signing as the project grows.</p>
+            <summary data-i18n="faq3Q">Why does Windows warn or ask to run the installer as Administrator?</summary>
+            <p><span data-i18n="faq3Part1">PuxaMídia is an independent project. Commercial code-signing certificates cost hundreds of dollars per year, so our installer scripts are not digitally signed yet — Windows 11 and some antivirus tools flag unsigned scripts simply because they lack a paid certificate. Every script inside the ZIP (.bat, .py, .sh) is plain text that you can open and inspect in Notepad before running. Running</span> <code>Install_PuxaMidia.bat</code> <span data-i18n="faq3Part2">as Administrator lets setup complete smoothly (using official portable FFmpeg and Python 3), and we plan to fund official digital signing as the project grows.</span></p>
           </details>
           <details>
-            <summary>Can I use one key on more than one computer?</summary>
-            <p>Yes. Every Pro plan (Pack 50 and Annual) works on up to 2 computers simultaneously.</p>
+            <summary data-i18n="faq4Q">Can I use one key on more than one computer?</summary>
+            <p data-i18n="faq4A">Yes. Every Pro plan (Pack 50 and Annual) works on up to 2 computers simultaneously.</p>
           </details>
         </div>
       </section>
     </main>
 
     <footer>
-      <div><strong>Privacy &amp; responsible use:</strong> PuxaMídia only works with publicly accessible, non-DRM web media. No browsing history is collected; when a Pro license is activated, only your key and an anonymous device identifier are verified over HTTPS.</div>
-      <div>Use exclusively to save content you have permission or legal right to store.</div>
+      <div><strong data-i18n="footerLead">Privacy &amp; responsible use:</strong> <span data-i18n="footerBody">PuxaMídia only works with publicly accessible, non-DRM web media. No browsing history is collected; when a Pro license is activated, only your key and an anonymous device identifier are verified over HTTPS.</span></div>
+      <div data-i18n="footerSub">Use exclusively to save content you have permission or legal right to store.</div>
     </footer>
   </div>
   <script>
     (function () {
       var ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
-      var os = ua.indexOf('win') !== -1 ? 'windows' : ua.indexOf('mac') !== -1 ? 'mac' : ua.indexOf('linux') !== -1 ? 'linux' : '';
-      if (os) {
-        var card = document.querySelector('.os-card[data-os="' + os + '"]');
-        if (card) card.classList.add('is-detected');
-        var labels = { windows: 'Download companion (Windows)', mac: 'Download companion (macOS)', linux: 'Download companion (Linux)' };
-        var btn = document.querySelector('.cta-row .btn-primary');
-        if (btn && labels[os]) btn.textContent = labels[os];
+      var detectedOs = ua.indexOf('win') !== -1 ? 'windows' : ua.indexOf('mac') !== -1 ? 'mac' : ua.indexOf('linux') !== -1 ? 'linux' : '';
+      if (detectedOs) {
+        var osCard = document.querySelector('.os-card[data-os="' + detectedOs + '"]');
+        if (osCard) osCard.classList.add('is-detected');
       }
 
       var API_BASE = 'https://puxamidia.up.railway.app';
       var currentRegion = 'global';
+
+      var I18N = {
+        global: {
+          htmlLang: 'en',
+          docTitle: 'PuxaMídia — Web Media Manager for Firefox',
+          navFeatures: 'Features',
+          navPricing: 'Pricing',
+          navInstall: 'Install',
+          navFaq: 'FAQ',
+          heroTitle: 'Save public, non-DRM web media directly to your computer',
+          heroLead: 'A lightweight Firefox extension paired with a free local companion app. Pick video quality and format or save audio-only tracks, preview speed estimates, and keep your preferences saved.',
+          heroCtaDownload: 'Download companion app',
+          heroCtaPlans: 'View Pro plans',
+          osLabels: {
+            windows: 'Download companion (Windows)',
+            mac: 'Download companion (macOS)',
+            linux: 'Download companion (Linux)'
+          },
+          featuresTitle: 'Key features',
+          feat1Title: 'Multi-format export',
+          feat1Desc: 'Export video in MP4, MKV, WebM, MOV, or AVI — or save audio-only tracks in MP3, M4A, FLAC, OPUS, and WAV.',
+          feat2Title: 'Saved preferences',
+          feat2Desc: 'Your chosen format, quality, and extras persist automatically every time you reopen the popup.',
+          feat3Title: 'Recent history',
+          feat3Desc: 'Check your latest completed downloads right inside the popup and open the output folder in one click.',
+          feat4Title: 'Private local processing',
+          feat4Desc: 'Merging and conversion happen locally on your own computer via the free companion app, with zero ads.',
+          pricingTitle: 'Choose your plan',
+          freeTitle: 'Free',
+          freeLi1: 'Up to 720p & audio-only',
+          freeLi2: 'Formats: MP4, WEBM, MP3',
+          freeLi3: 'Up to 10 downloads per PC',
+          freeLi4: 'History & saved preferences',
+          packTitle: '50 Downloads Pack',
+          packLi1: '50 Pro credits · never expire',
+          packLi2: 'All qualities (up to 4K/8K) & formats',
+          packLi3: 'Speed probe & extras unlocked',
+          packLi4: 'Up to 2 computers',
+          annualTitle: 'Annual Pro',
+          annualLi1: 'Unlimited Pro downloads',
+          annualLi2: 'All qualities (up to 4K/8K) & formats',
+          annualLi3: 'Speed probe & all extras',
+          annualLi4: 'Up to 2 computers · cancel anytime',
+          installTitle: 'How to install in 3 steps',
+          step1Lead: '1. Install the Firefox extension:',
+          step1Body: 'add PuxaMídia from the official Firefox Add-ons store (AMO).',
+          step2Lead: '2. Install the companion app:',
+          step2Body: 'download the ZIP from the button above, extract it, and run the single file for your system below.',
+          step3Lead: '3. Activate Pro (optional):',
+          step3Body: 'after purchasing a plan, paste the license key from your receipt email into the extension popup.',
+          osBadge: 'Your OS',
+          winPre: 'Right-click this file and choose',
+          winBold: 'Run as administrator',
+          winPost: '(auto-installs Python 3, yt-dlp & FFmpeg):',
+          macText: 'Double-click this file (if blocked, right-click → Open):',
+          linuxText: 'Open a terminal inside the extracted folder and run:',
+          faqTitle: 'Quick questions',
+          faq1Q: 'How do I get my Pro license key?',
+          faq1A: 'Immediately after checkout on Gumroad, your unique license key appears on the receipt page and is emailed to you. Paste it inside the PuxaMídia popup or options page to unlock Pro.',
+          faq2Q: 'Do the 50 Downloads Pack credits expire?',
+          faq2A: 'No. Credits are only counted when a Pro download completes, and unused credits stay on your license key with no expiration date.',
+          faq3Q: 'Why does Windows warn or ask to run the installer as Administrator?',
+          faq3Part1: 'PuxaMídia is an independent project. Commercial code-signing certificates cost hundreds of dollars per year, so our installer scripts are not digitally signed yet — Windows 11 and some antivirus tools flag unsigned scripts simply because they lack a paid certificate. Every script inside the ZIP (.bat, .py, .sh) is plain text that you can open and inspect in Notepad before running. Running',
+          faq3Part2: 'as Administrator lets setup complete smoothly (using official portable FFmpeg and Python 3), and we plan to fund official digital signing as the project grows.',
+          faq4Q: 'Can I use one key on more than one computer?',
+          faq4A: 'Yes. Every Pro plan (Pack 50 and Annual) works on up to 2 computers simultaneously.',
+          footerLead: 'Privacy & responsible use:',
+          footerBody: 'PuxaMídia only works with publicly accessible, non-DRM web media. No browsing history is collected; when a Pro license is activated, only your key and an anonymous device identifier are verified over HTTPS.',
+          footerSub: 'Use exclusively to save content you have permission or legal right to store.'
+        },
+        br: {
+          htmlLang: 'pt-BR',
+          docTitle: 'PuxaMídia — Gerenciador de Mídia Web para Firefox',
+          navFeatures: 'Recursos',
+          navPricing: 'Planos',
+          navInstall: 'Instalação',
+          navFaq: 'Dúvidas',
+          heroTitle: 'Salve vídeos e áudios públicos da web direto no seu computador',
+          heroLead: 'Uma extensão leve para Firefox com aplicativo auxiliar local e gratuito. Escolha qualidade e formato ou salve só o áudio, veja a estimativa de velocidade e mantenha suas preferências salvas.',
+          heroCtaDownload: 'Baixar aplicativo auxiliar',
+          heroCtaPlans: 'Ver planos Pro',
+          osLabels: {
+            windows: 'Baixar app auxiliar (Windows)',
+            mac: 'Baixar app auxiliar (macOS)',
+            linux: 'Baixar app auxiliar (Linux)'
+          },
+          featuresTitle: 'Principais recursos',
+          feat1Title: 'Exportação em vários formatos',
+          feat1Desc: 'Exporte vídeos em MP4, MKV, WebM, MOV ou AVI — ou salve apenas o áudio em MP3, M4A, FLAC, OPUS e WAV.',
+          feat2Title: 'Preferências salvas',
+          feat2Desc: 'Seu formato, qualidade e extras favoritos ficam salvos automaticamente toda vez que você reabre a extensão.',
+          feat3Title: 'Histórico recente',
+          feat3Desc: 'Acompanhe seus últimos downloads concluídos direto no popup e abra a pasta de destino com um clique.',
+          feat4Title: 'Processamento local e privado',
+          feat4Desc: 'A união e a conversão acontecem localmente no seu computador pelo app auxiliar gratuito, sem anúncios.',
+          pricingTitle: 'Escolha seu plano',
+          freeTitle: 'Grátis',
+          freeLi1: 'Até 720p e somente áudio',
+          freeLi2: 'Formatos: MP4, WEBM, MP3',
+          freeLi3: 'Até 10 downloads por computador',
+          freeLi4: 'Histórico e preferências salvas',
+          packTitle: 'Pack 50 Downloads',
+          packLi1: '50 créditos Pro · nunca expiram',
+          packLi2: 'Todas as qualidades (até 4K/8K) e formatos',
+          packLi3: 'Teste de velocidade e extras liberados',
+          packLi4: 'Até 2 computadores',
+          annualTitle: 'Anual Pro',
+          annualLi1: 'Downloads Pro ilimitados',
+          annualLi2: 'Todas as qualidades (até 4K/8K) e formatos',
+          annualLi3: 'Teste de velocidade e todos os extras',
+          annualLi4: 'Até 2 computadores · sem renovação automática',
+          installTitle: 'Como instalar em 3 passos',
+          step1Lead: '1. Instale a extensão no Firefox:',
+          step1Body: 'adicione o PuxaMídia pela loja oficial de extensões do Firefox (AMO).',
+          step2Lead: '2. Instale o aplicativo auxiliar:',
+          step2Body: 'baixe o ZIP no botão acima, extraia tudo e execute o único arquivo do seu sistema abaixo.',
+          step3Lead: '3. Ative o Pro (opcional):',
+          step3Body: 'após escolher um plano, cole a chave de licença recebida na tela ou por e-mail no popup da extensão.',
+          osBadge: 'Seu sistema',
+          winPre: 'Clique com o botão direito neste arquivo e escolha',
+          winBold: 'Executar como administrador',
+          winPost: '(instala Python 3, yt-dlp e FFmpeg automaticamente):',
+          macText: 'Dê dois cliques neste arquivo (se bloquear, botão direito → Abrir):',
+          linuxText: 'Abra o terminal dentro da pasta extraída e execute:',
+          faqTitle: 'Perguntas frequentes',
+          faq1Q: 'Como recebo minha chave de licença Pro?',
+          faq1A: 'Logo após o pagamento (Pix ou cartão direto aqui no site), sua chave exclusiva aparece imediatamente na tela e também é enviada para o seu e-mail. É só colar no popup ou nas Opções do PuxaMídia para liberar o Pro.',
+          faq2Q: 'Os créditos do Pack 50 expiram?',
+          faq2A: 'Não. Os créditos só são descontados quando um download Pro é concluído, e o saldo não tem data de validade.',
+          faq3Q: 'Por que o Windows avisa ou pede para executar como Administrador?',
+          faq3Part1: 'O PuxaMídia é um projeto independente. Certificados comerciais de assinatura de código custam centenas de dólares por ano, então nossos instaladores ainda não têm assinatura paga — o Windows 11 e alguns antivírus alertam apenas por esse motivo. Todos os scripts do ZIP (.bat, .py, .sh) são texto puro que você pode abrir no Bloco de Notas antes de executar. Rodar',
+          faq3Part2: 'como Administrador permite concluir a configuração sem erros (usando FFmpeg e Python 3 portáteis oficiais), e planejamos adquirir a assinatura digital conforme o projeto crescer.',
+          faq4Q: 'Posso usar a mesma chave em mais de um computador?',
+          faq4A: 'Sim. Todos os planos Pro (Pack 50 e Anual) funcionam em até 2 computadores ao mesmo tempo.',
+          footerLead: 'Privacidade e uso responsável:',
+          footerBody: 'O PuxaMídia funciona apenas com mídias públicas e sem DRM. Não coletamos histórico de navegação; quando uma licença Pro é ativada, apenas sua chave e um identificador anônimo do dispositivo são validados via HTTPS.',
+          footerSub: 'Use exclusivamente para salvar conteúdos que você tem permissão ou direito legal de armazenar.'
+        }
+      };
 
       // Edite aqui os precos e URLs de checkout (Global = Gumroad US$ | Brasil = Mercado Pago R$)
       var CHECKOUT_CONFIG = {
@@ -324,6 +460,10 @@
       };
 
       function detectRegion() {
+        try {
+          var q = new URLSearchParams(window.location.search).get('region');
+          if (q === 'br' || q === 'global') return q;
+        } catch (e) {}
         var langs = navigator.languages || [navigator.language || ''];
         for (var i = 0; i < langs.length; i++) {
           if (String(langs[i] || '').toLowerCase() === 'pt-br') return 'br';
@@ -338,6 +478,20 @@
       function applyRegion(region) {
         currentRegion = region === 'br' ? 'br' : 'global';
         var cfg = CHECKOUT_CONFIG[currentRegion];
+        var dict = I18N[currentRegion];
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.docTitle;
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (key && typeof dict[key] === 'string') {
+            nodes[i].textContent = dict[key];
+          }
+        }
+        var heroBtn = document.getElementById('hero-cta-download');
+        if (heroBtn) {
+          heroBtn.textContent = (detectedOs && dict.osLabels[detectedOs]) ? dict.osLabels[detectedOs] : dict.heroCtaDownload;
+        }
         var elFree = document.getElementById('price-free');
         var elPack = document.getElementById('price-pack');
         var elAnnual = document.getElementById('price-annual');
