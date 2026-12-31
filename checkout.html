@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finalizar compra — PuxaMídia</title>
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+  <script src="https://www.mercadopago.com/v2/security.js" view="checkout"></script>
+  <style>
+    :root { --bg:#0c0f14; --surface:#141922; --surface-2:#0f131b; --border:#252c3a; --text:#eef1f6; --muted:#98a2b3; --accent:#FF6B35; --pix:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px 48px; line-height:1.5; }
+    .wrap { width:100%; max-width:580px; margin:0 auto; display:grid; gap:16px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-weight:800; font-size:1.05rem; color:var(--text); text-decoration:none; letter-spacing:-0.01em; }
+    .brand span { color:var(--accent); }
+    .back-link { color:var(--muted); font-size:0.86rem; text-decoration:none; }
+    .back-link:hover { color:var(--text); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; display:grid; gap:18px; }
+    h1 { font-size:1.35rem; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.9rem; margin-top:-10px; }
+    .plans { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:480px) { .plans { grid-template-columns:1fr; } }
+    .plan-opt { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px; text-align:left; color:var(--text); cursor:pointer; display:grid; gap:3px; transition:border-color .15s, background .15s; }
+    .plan-opt.is-selected { border-color:var(--accent); background:rgba(255,107,53,0.08); }
+    .plan-opt-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; font-size:0.94rem; }
+    .plan-opt-price { color:var(--accent); font-weight:800; }
+    .plan-opt-desc { font-size:0.78rem; color:var(--muted); }
+    .field { display:grid; gap:6px; }
+    .field label { font-size:0.84rem; font-weight:600; color:var(--text); }
+    .field input { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:0.95rem; outline:none; }
+    .field input:focus { border-color:var(--accent); }
+    .hint { font-size:0.78rem; color:var(--muted); }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--surface-2); padding:5px; border-radius:12px; border:1px solid var(--border); }
+    .tab-btn { border:0; background:transparent; color:var(--muted); padding:10px 12px; border-radius:8px; font-weight:700; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .tab-btn.is-active { background:var(--surface); color:var(--text); border:1px solid var(--border); }
+    .tab-badge { font-size:0.68rem; background:rgba(34,197,94,0.16); color:#86efac; padding:2px 6px; border-radius:999px; font-weight:700; }
+    .panel { display:grid; gap:14px; }
+    .btn { width:100%; padding:13px 18px; border-radius:10px; border:0; font-weight:700; font-size:0.95rem; cursor:pointer; text-align:center; text-decoration:none; display:inline-block; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-pix { background:#16a34a; color:#fff; }
+    .btn-secondary { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn:disabled { opacity:0.65; cursor:not-allowed; }
+    .alert { border-radius:12px; padding:14px 16px; font-size:0.88rem; display:grid; gap:6px; }
+    .alert-error { background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.35); color:#fde68a; }
+    .alert-error p { color:var(--text); font-size:0.88rem; line-height:1.45; }
+    .alert-info { background:rgba(59,130,246,0.10); border:1px solid rgba(59,130,246,0.32); color:#bfdbfe; }
+    .pix-box { display:grid; gap:14px; text-align:center; justify-items:center; padding-top:4px; }
+    .pix-qr { width:220px; height:220px; background:#fff; padding:10px; border-radius:12px; object-fit:contain; }
+    .pix-code { width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; color:var(--text); word-break:break-all; max-height:84px; overflow:auto; user-select:all; text-align:left; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; width:100%; }
+    .row .btn { flex:1; min-width:150px; }
+    .pulse { font-size:0.85rem; color:#86efac; font-weight:600; }
+    .trust { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; font-size:0.78rem; color:var(--muted); text-align:center; }
+    #card-brick-container { min-height:120px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./">PuxaMídia<span>.</span></a>
+      <a class="back-link" href="./#pricing">← Voltar aos planos</a>
+    </div>
+
+    <main class="card">
+      <h1>Finalizar compra</h1>
+      <p class="sub">Pagamento 100% em reais, direto por aqui — sua chave Pro é liberada na hora.</p>
+
+      <div class="plans" role="group" aria-label="Escolha o plano">
+        <button type="button" class="plan-opt" data-plan="pack50" id="opt-pack50">
+          <div class="plan-opt-top"><span>Pack 50</span><span class="plan-opt-price" id="price-pack50">R$ 19,90</span></div>
+          <div class="plan-opt-desc">50 downloads Pro · nunca expira</div>
+        </button>
+        <button type="button" class="plan-opt is-selected" data-plan="annual" id="opt-annual">
+          <div class="plan-opt-top"><span>Anual 12 meses</span><span class="plan-opt-price" id="price-annual">R$ 49,90</span></div>
+          <div class="plan-opt-desc">Ilimitado · sem renovação automática</div>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="buyer-email">E-mail para receber sua chave Pro</label>
+        <input id="buyer-email" type="email" autocomplete="email" placeholder="seu@email.com" />
+        <span class="hint">Enviamos o serial automaticamente assim que o pagamento for confirmado.</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" role="tab" id="tab-pix" aria-selected="true">
+          Pix <span class="tab-badge">Na hora</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-card" aria-selected="false">
+          Cartão
+        </button>
+      </div>
+
+      <div id="global-error" class="alert alert-error" hidden>
+        <strong id="global-error-title">Ops!</strong>
+        <p id="global-error-msg"></p>
+      </div>
+
+      <section id="panel-pix" class="panel">
+        <div id="pix-form" class="panel">
+          <div class="field">
+            <label for="pix-cpf">CPF ou CNPJ (opcional)</label>
+            <input id="pix-cpf" type="text" inputmode="numeric" maxlength="18" placeholder="000.000.000-00" />
+            <span class="hint">Usado apenas para emissão e validação do Pix junto ao Mercado Pago.</span>
+          </div>
+          <button type="button" class="btn btn-pix" id="btn-generate-pix">Gerar QR Code Pix</button>
+        </div>
+
+        <div id="pix-result" class="pix-box" hidden>
+          <p class="pulse" id="pix-status-text">Aguardando pagamento... assim que você pagar, a chave aparece automaticamente!</p>
+          <img id="pix-qr-img" class="pix-qr" alt="QR Code Pix" hidden />
+          <div class="pix-code" id="pix-code-text"></div>
+          <div class="row">
+            <button type="button" class="btn btn-pix" id="btn-copy-pix">Copiar código Pix</button>
+            <button type="button" class="btn btn-secondary" id="btn-new-pix">Gerar novo Pix</button>
+          </div>
+          <p class="hint">Abra o app do seu banco, escolha Pix → Ler QR Code ou Copia e Cola. Liberação instantânea.</p>
+        </div>
+      </section>
+
+      <section id="panel-card" class="panel" hidden>
+        <div id="card-declined-box" class="alert alert-error" hidden>
+          <strong id="declined-title">Eita, esse cartão deu uma timidez 😅</strong>
+          <p id="declined-msg">O banco não autorizou desta vez — fique tranquilo, nada foi cobrado! Você pode tentar outro cartão ou finalizar pelo Pix (aprova em segundos).</p>
+          <div class="row" style="margin-top:6px;">
+            <button type="button" class="btn btn-pix" id="btn-switch-to-pix">Ir para o Pix (aprova na hora)</button>
+            <button type="button" class="btn btn-secondary" id="btn-retry-card">Tentar outro cartão</button>
+          </div>
+        </div>
+        <div id="card-loading" class="alert alert-info">Carregando formulário seguro de cartão...</div>
+        <div id="card-brick-container"></div>
+      </section>
+    </main>
+
+    <div class="trust">
+      <span>Pagamento processado via Mercado Pago</span>
+      <span>•</span>
+      <span>Dados do cartão criptografados</span>
+      <span>•</span>
+      <span>Liberação automática em até 2 PCs</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var API_BASE = 'https://puxamidia.up.railway.app';
+      var PUBLIC_KEY_FALLBACK = '';
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        plan: params.get('plan') === 'pack50' ? 'pack50' : 'annual',
+        publicKey: PUBLIC_KEY_FALLBACK,
+        prices: { pack50: 19.90, annual: 49.90 },
+        tab: 'pix',
+        brickController: null,
+        brickPlan: null,
+        brickReady: false,
+        pollTimer: null,
+        pollCount: 0,
+        extRef: '',
+        paymentId: ''
+      };
+
+      var emailEl = document.getElementById('buyer-email');
+      var cpfEl = document.getElementById('pix-cpf');
+      var optPack = document.getElementById('opt-pack50');
+      var optAnnual = document.getElementById('opt-annual');
+      var pricePackEl = document.getElementById('price-pack50');
+      var priceAnnualEl = document.getElementById('price-annual');
+      var tabPix = document.getElementById('tab-pix');
+      var tabCard = document.getElementById('tab-card');
+      var panelPix = document.getElementById('panel-pix');
+      var panelCard = document.getElementById('panel-card');
+      var globalErr = document.getElementById('global-error');
+      var globalErrTitle = document.getElementById('global-error-title');
+      var globalErrMsg = document.getElementById('global-error-msg');
+      var pixForm = document.getElementById('pix-form');
+      var pixResult = document.getElementById('pix-result');
+      var pixQrImg = document.getElementById('pix-qr-img');
+      var pixCodeText = document.getElementById('pix-code-text');
+      var pixStatusText = document.getElementById('pix-status-text');
+      var btnGenPix = document.getElementById('btn-generate-pix');
+      var btnCopyPix = document.getElementById('btn-copy-pix');
+      var btnNewPix = document.getElementById('btn-new-pix');
+      var declinedBox = document.getElementById('card-declined-box');
+      var declinedTitle = document.getElementById('declined-title');
+      var declinedMsg = document.getElementById('declined-msg');
+      var btnSwitchPix = document.getElementById('btn-switch-to-pix');
+      var btnRetryCard = document.getElementById('btn-retry-card');
+      var cardLoading = document.getElementById('card-loading');
+
+      var preEmail = (params.get('email') || '').trim();
+      if (preEmail && emailEl) emailEl.value = preEmail;
+
+      function formatBRL(v) {
+        return 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+      }
+
+      function showGlobalError(title, msg) {
+        if (!globalErr) return;
+        globalErrTitle.textContent = title || 'Ops!';
+        globalErrMsg.textContent = msg || 'Tente novamente em instantes.';
+        globalErr.hidden = false;
+      }
+
+      function clearGlobalError() {
+        if (globalErr) globalErr.hidden = true;
+      }
+
+      function getEmailOrWarn() {
+        var val = String((emailEl && emailEl.value) || '').trim();
+        if (!val || val.indexOf('@') === -1 || val.indexOf('.') === -1) {
+          showGlobalError('Faltou só seu e-mail 😉', 'Digite um e-mail válido acima — é para lá que enviamos sua chave Pro assim que confirmar.');
+          if (emailEl && emailEl.focus) emailEl.focus();
+          return '';
+        }
+        clearGlobalError();
+        return val;
+      }
+
+      function updatePlanUI() {
+        optPack.classList.toggle('is-selected', state.plan === 'pack50');
+        optAnnual.classList.toggle('is-selected', state.plan === 'annual');
+        pricePackEl.textContent = formatBRL(state.prices.pack50);
+        priceAnnualEl.textContent = formatBRL(state.prices.annual);
+        if (state.tab === 'card' && state.brickPlan !== state.plan) {
+          mountCardBrick(true);
+        }
+      }
+
+      function setTab(nextTab) {
+        state.tab = nextTab === 'card' ? 'card' : 'pix';
+        clearGlobalError();
+        tabPix.classList.toggle('is-active', state.tab === 'pix');
+        tabCard.classList.toggle('is-active', state.tab === 'card');
+        tabPix.setAttribute('aria-selected', state.tab === 'pix' ? 'true' : 'false');
+        tabCard.setAttribute('aria-selected', state.tab === 'card' ? 'true' : 'false');
+        panelPix.hidden = state.tab !== 'pix';
+        panelCard.hidden = state.tab !== 'card';
+        if (state.tab === 'card') {
+          declinedBox.hidden = true;
+          mountCardBrick(false);
+        }
+      }
+
+      function maskCpfCnpj(raw) {
+        var d = String(raw || '').replace(/[^0-9]/g, '').slice(0, 14);
+        if (d.length <= 11) {
+          return d
+            .replace(/^([0-9]{3})([0-9])/, '$1.$2')
+            .replace(/^([0-9]{3})\.([0-9]{3})([0-9])/, '$1.$2.$3')
+            .replace(/^([0-9]{3})\.([0-9]{3})\.([0-9]{3})([0-9])/, '$1.$2.$3-$4');
+        }
+        return d
+          .replace(/^([0-9]{2})([0-9])/, '$1.$2')
+          .replace(/^([0-9]{2})\.([0-9]{3})([0-9])/, '$1.$2.$3')
+          .replace(/^([0-9]{2})\.([0-9]{3})\.([0-9]{3})([0-9])/, '$1.$2.$3/$4')
+          .replace(/^([0-9]{2})\.([0-9]{3})\.([0-9]{3})\/([0-9]{4})([0-9])/, '$1.$2.$3/$4-$5');
+      }
+
+      function stopPolling() {
+        if (state.pollTimer) {
+          clearTimeout(state.pollTimer);
+          state.pollTimer = null;
+        }
+      }
+
+      function goToThankYou(extRef, paymentId) {
+        stopPolling();
+        var url = './obrigado.html?ref=' + encodeURIComponent(extRef);
+        if (paymentId) url += '&payment_id=' + encodeURIComponent(paymentId);
+        window.location.href = url;
+      }
+
+      function pollPixOrder() {
+        if (!state.extRef) return;
+        state.pollCount += 1;
+        fetch(API_BASE + '/v1/mp/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ externalReference: state.extRef, paymentId: state.paymentId })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.status === 'approved' && data.licenseKey) {
+              pixStatusText.textContent = 'Pagamento confirmado! Redirecionando para sua chave...';
+              goToThankYou(state.extRef, state.paymentId);
+              return;
+            }
+            if (data && data.status === 'revoked') {
+              pixStatusText.textContent = 'Este Pix foi cancelado ou expirou. Gere um novo código acima.';
+              return;
+            }
+            if (state.pollCount < 180) {
+              state.pollTimer = setTimeout(pollPixOrder, state.pollCount <= 24 ? 2500 : 4000);
+            } else {
+              pixStatusText.textContent = 'Se você já pagou, recarregue ou clique no link após confirmar no seu banco.';
+            }
+          })
+          .catch(function () {
+            if (state.pollCount < 180) {
+              state.pollTimer = setTimeout(pollPixOrder, 4000);
+            }
+          });
+      }
+
+      function generatePix() {
+        var email = getEmailOrWarn();
+        if (!email) return;
+        var cpfDigits = String((cpfEl && cpfEl.value) || '').replace(/[^0-9]/g, '');
+        if (cpfDigits && cpfDigits.length !== 11 && cpfDigits.length !== 14) {
+          showGlobalError('CPF/CNPJ incompleto 😉', 'Deixe em branco ou informe os 11 dígitos do CPF (ou 14 do CNPJ).');
+          if (cpfEl && cpfEl.focus) cpfEl.focus();
+          return;
+        }
+        btnGenPix.disabled = true;
+        btnGenPix.textContent = 'Gerando Pix...';
+        clearGlobalError();
+        stopPolling();
+
+        fetch(API_BASE + '/v1/mp/pay', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan: state.plan,
+            email: email,
+            paymentMethodId: 'pix',
+            docType: cpfDigits.length === 14 ? 'CNPJ' : 'CPF',
+            docNumber: cpfDigits,
+            deviceSessionId: String(window.MP_DEVICE_SESSION_ID || '')
+          })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            btnGenPix.disabled = false;
+            btnGenPix.textContent = 'Gerar QR Code Pix';
+            var d = res.data || {};
+            if (!res.ok || !d.ok) {
+              showGlobalError(d.title || 'Não deu para gerar o Pix agora', d.error || 'Tente novamente em alguns segundos.');
+              return;
+            }
+            state.extRef = String(d.externalReference || '');
+            state.paymentId = String(d.paymentId || '');
+            if (d.status === 'approved') {
+              goToThankYou(state.extRef, state.paymentId);
+              return;
+            }
+            pixCodeText.textContent = String(d.qrCode || '');
+            var b64 = String(d.qrCodeBase64 || '');
+            if (b64 && /^[A-Za-z0-9+/=]+$/.test(b64)) {
+              pixQrImg.src = 'data:image/png;base64,' + b64;
+              pixQrImg.hidden = false;
+            } else {
+              pixQrImg.hidden = true;
+            }
+            pixStatusText.textContent = 'Aguardando pagamento... assim que você pagar, liberamos sua chave automaticamente!';
+            pixForm.hidden = true;
+            pixResult.hidden = false;
+            state.pollCount = 0;
+            pollPixOrder();
+          })
+          .catch(function () {
+            btnGenPix.disabled = false;
+            btnGenPix.textContent = 'Gerar QR Code Pix';
+            showGlobalError('Sem conexão agora 😅', 'Não conseguimos falar com o servidor de pagamento. Tente novamente.');
+          });
+      }
+
+      function showDeclinedCard(title, msg) {
+        declinedTitle.textContent = title || 'Eita, esse cartão deu uma timidez 😅';
+        declinedMsg.textContent = msg || 'O banco não autorizou desta vez — fique tranquilo, nada foi cobrado! Você pode tentar outro cartão ou finalizar pelo Pix (aprova na hora).';
+        declinedBox.hidden = false;
+        try { declinedBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+
+      function unmountBrick() {
+        if (state.brickController && typeof state.brickController.unmount === 'function') {
+          try { state.brickController.unmount(); } catch (e) {}
+        }
+        state.brickController = null;
+        state.brickPlan = null;
+        state.brickReady = false;
+      }
+
+      function mountCardBrick(force) {
+        if (!force && state.brickController && state.brickPlan === state.plan) return;
+        unmountBrick();
+        declinedBox.hidden = true;
+        cardLoading.textContent = 'Carregando formulário seguro de cartão...';
+        cardLoading.hidden = false;
+
+        if (!state.publicKey) {
+          cardLoading.textContent = 'O pagamento com cartão está sendo finalizado (chave pública do Mercado Pago pendente). Enquanto isso, pague normalmente na aba Pix!';
+          return;
+        }
+        if (typeof window.MercadoPago !== 'function') {
+          cardLoading.textContent = 'Não foi possível carregar o componente de cartão agora. Você pode finalizar normalmente na aba Pix!';
+          return;
+        }
+
+        var mp = new window.MercadoPago(state.publicKey, { locale: 'pt-BR' });
+        var bricksBuilder = mp.bricks();
+        var amount = Number(state.prices[state.plan] || 19.90);
+        var currentPlan = state.plan;
+        state.brickPlan = currentPlan;
+
+        var prefilledEmail = String((emailEl && emailEl.value) || '').trim();
+        var initCfg = { amount: amount };
+        if (prefilledEmail && prefilledEmail.indexOf('@') !== -1) {
+          initCfg.payer = { email: prefilledEmail };
+        }
+
+        bricksBuilder.create('payment', 'card-brick-container', {
+          initialization: initCfg,
+          customization: {
+            visual: {
+              style: { theme: 'dark' }
+            },
+            paymentMethods: {
+              creditCard: 'all',
+              debitCard: 'all',
+              maxInstallments: 6
+            }
+          },
+          callbacks: {
+            onReady: function () {
+              state.brickReady = true;
+              cardLoading.hidden = true;
+            },
+            onSubmit: function (args) {
+              var formData = (args && args.formData) || {};
+              var email = String((emailEl && emailEl.value) || (formData.payer && formData.payer.email) || '').trim();
+              if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+                showGlobalError('Faltou só seu e-mail 😉', 'Digite um e-mail válido no campo acima para receber sua chave Pro.');
+                if (emailEl && emailEl.focus) emailEl.focus();
+                return Promise.reject(new Error('email_required'));
+              }
+              if (emailEl && !emailEl.value) emailEl.value = email;
+              clearGlobalError();
+              declinedBox.hidden = true;
+
+              var payer = formData.payer || {};
+              var ident = payer.identification || {};
+              return fetch(API_BASE + '/v1/mp/pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  plan: currentPlan,
+                  email: email,
+                  paymentMethodId: formData.payment_method_id || '',
+                  token: formData.token || '',
+                  installments: formData.installments || 1,
+                  issuerId: formData.issuer_id || '',
+                  docType: ident.type || 'CPF',
+                  docNumber: ident.number || '',
+                  deviceSessionId: String(window.MP_DEVICE_SESSION_ID || '')
+                })
+              })
+                .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+                .then(function (res) {
+                  var d = res.data || {};
+                  if (d.status === 'approved' && d.externalReference) {
+                    goToThankYou(d.externalReference, d.paymentId || '');
+                    return;
+                  }
+                  if (d.status === 'in_process' && d.externalReference) {
+                    goToThankYou(d.externalReference, d.paymentId || '');
+                    return;
+                  }
+                  if (d.status === 'rejected') {
+                    showDeclinedCard(d.title, d.error);
+                    return;
+                  }
+                  showDeclinedCard(
+                    d.title || 'Eita, não rolou concluir com esse cartão 😅',
+                    d.error || 'Nada foi cobrado! Vale conferir os dados ou ir rapidinho pelo Pix (aprova na hora).'
+                  );
+                })
+                .catch(function () {
+                  showDeclinedCard(
+                    'Ops, oscilou a conexão aqui 😅',
+                    'Não conseguimos concluir sua tentativa agora. Fique tranquilo — pode tentar novamente ou usar o Pix.'
+                  );
+                });
+            },
+            onError: function () {
+              cardLoading.hidden = true;
+              showGlobalError('Algo saiu do previsto 😅', 'Confira os campos do cartão ou troque para a aba Pix (aprova na hora).');
+            }
+          }
+        }).then(function (controller) {
+          state.brickController = controller;
+        }).catch(function () {
+          cardLoading.textContent = 'Não foi possível iniciar o formulário de cartão. Use a aba Pix para pagar na hora!';
+        });
+      }
+
+      optPack.addEventListener('click', function () { state.plan = 'pack50'; stopPolling(); pixResult.hidden = true; pixForm.hidden = false; updatePlanUI(); });
+      optAnnual.addEventListener('click', function () { state.plan = 'annual'; stopPolling(); pixResult.hidden = true; pixForm.hidden = false; updatePlanUI(); });
+      tabPix.addEventListener('click', function () { setTab('pix'); });
+      tabCard.addEventListener('click', function () { setTab('card'); });
+      if (cpfEl) {
+        cpfEl.addEventListener('input', function () { cpfEl.value = maskCpfCnpj(cpfEl.value); });
+      }
+      btnGenPix.addEventListener('click', generatePix);
+      btnNewPix.addEventListener('click', function () {
+        stopPolling();
+        pixResult.hidden = true;
+        pixForm.hidden = false;
+      });
+      btnCopyPix.addEventListener('click', function () {
+        var code = pixCodeText.textContent || '';
+        if (!code || !navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(code).then(function () {
+          btnCopyPix.textContent = 'Código Pix copiado!';
+          setTimeout(function () { btnCopyPix.textContent = 'Copiar código Pix'; }, 2200);
+        }).catch(function () {});
+      });
+      btnSwitchPix.addEventListener('click', function () {
+        setTab('pix');
+        try { panelPix.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      });
+      btnRetryCard.addEventListener('click', function () {
+        declinedBox.hidden = true;
+        mountCardBrick(true);
+      });
+
+      updatePlanUI();
+
+      fetch(API_BASE + '/v1/mp/config')
+        .then(function (r) { return r.json(); })
+        .then(function (cfg) {
+          if (!cfg || !cfg.ok) return;
+          if (cfg.publicKey) state.publicKey = String(cfg.publicKey).trim();
+          if (cfg.plans && cfg.plans.pack50 && cfg.plans.pack50.priceBrl) state.prices.pack50 = Number(cfg.plans.pack50.priceBrl);
+          if (cfg.plans && cfg.plans.annual && cfg.plans.annual.priceBrl) state.prices.annual = Number(cfg.plans.annual.priceBrl);
+          updatePlanUI();
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

@@ -200,10 +200,6 @@
             <a class="btn btn-primary" id="buy-annual" href="https://puxamidia.gumroad.com/l/annual" target="_blank" rel="noopener noreferrer">Get Annual Pro</a>
           </div>
         </div>
-        <div id="br-email-wrap" hidden style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <label for="br-email" style="font-size:0.88rem;color:var(--text);font-weight:600;">E-mail para receber sua chave:</label>
-          <input id="br-email" type="email" autocomplete="email" placeholder="seu@email.com" style="flex:1;min-width:220px;max-width:340px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.9rem;" />
-        </div>
         <p class="pricing-note" id="pricing-note">Checkout is automatically routed based on your region. You can switch between Global (US$) and Brasil (R$) above anytime.</p>
       </section>
 
@@ -309,13 +305,13 @@
           mode: 'mercadopago',
           freePrice: 'R$ 0',
           packPrice: 'R$ 19,90',
-          packUrl: '#pricing',
+          packUrl: './checkout.html?plan=pack50',
           packCta: 'Comprar Pack 50 (Pix/Cartão)',
           annualPrice: 'R$ 49,90/ano',
-          annualUrl: '#pricing',
+          annualUrl: './checkout.html?plan=annual',
           annualCta: 'Comprar Anual 12 meses',
           tag: 'Melhor custo-benefício',
-          note: 'Pagamento em reais via Mercado Pago (Pix com aprovação na hora ou cartão nacional). No Anual é pagamento único por 12 meses, sem renovação automática.'
+          note: 'Pagamento em reais direto aqui no site (Pix na hora ou cartão nacional), sem sair da página. No Anual é pagamento único por 12 meses, sem renovação automática.'
         }
       };
 
@@ -356,46 +352,14 @@
         if (btnAnnual) { btnAnnual.href = cfg.annualUrl; btnAnnual.textContent = cfg.annualCta; }
         if (tagAnnual) tagAnnual.textContent = cfg.tag;
         if (note) note.textContent = cfg.note;
-        var brEmailWrap = document.getElementById('br-email-wrap');
-        if (brEmailWrap) brEmailWrap.hidden = currentRegion !== 'br';
         var btns = document.querySelectorAll('.region-btn');
         for (var j = 0; j < btns.length; j++) {
           btns[j].classList.toggle('is-active', btns[j].getAttribute('data-region') === currentRegion);
         }
       }
 
-      function startMercadoPagoCheckout(plan, btn) {
-        var note = document.getElementById('pricing-note');
-        var emailInput = document.getElementById('br-email');
-        var email = emailInput ? String(emailInput.value || '').trim() : '';
-        if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
-          if (note) note.textContent = 'Informe um e-mail válido acima para receber sua chave Pro após o pagamento.';
-          if (emailInput && emailInput.focus) emailInput.focus();
-          return;
-        }
-        var origText = btn.textContent;
-        btn.style.pointerEvents = 'none';
-        btn.style.opacity = '0.7';
-        btn.textContent = 'Abrindo pagamento...';
-        if (note) note.textContent = 'Gerando checkout seguro no Mercado Pago...';
-        fetch(API_BASE + '/v1/mp/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: plan, email: email })
-        })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
-          .then(function (res) {
-            if (!res.ok || !res.data || !res.data.checkoutUrl || res.data.checkoutUrl.toLowerCase().indexOf('https://') !== 0) {
-              throw new Error((res.data && res.data.error) || 'Não foi possível abrir o pagamento agora.');
-            }
-            window.location.href = res.data.checkoutUrl;
-          })
-          .catch(function (err) {
-            btn.style.pointerEvents = '';
-            btn.style.opacity = '';
-            btn.textContent = origText;
-            if (note) note.textContent = err && err.message ? err.message : 'Erro ao conectar com o servidor de pagamento. Tente novamente.';
-          });
+      function startMercadoPagoCheckout(plan) {
+        window.location.href = './checkout.html?plan=' + encodeURIComponent(plan);
       }
 
       var buyPackBtn = document.getElementById('buy-pack');
@@ -404,7 +368,7 @@
         buyPackBtn.addEventListener('click', function (ev) {
           if (currentRegion === 'br' && CHECKOUT_CONFIG.br.mode === 'mercadopago') {
             ev.preventDefault();
-            startMercadoPagoCheckout('pack50', buyPackBtn);
+            startMercadoPagoCheckout('pack50');
           }
         });
       }
@@ -412,7 +376,7 @@
         buyAnnualBtn.addEventListener('click', function (ev) {
           if (currentRegion === 'br' && CHECKOUT_CONFIG.br.mode === 'mercadopago') {
             ev.preventDefault();
-            startMercadoPagoCheckout('annual', buyAnnualBtn);
+            startMercadoPagoCheckout('annual');
           }
         });
       }
